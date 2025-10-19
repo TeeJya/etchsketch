@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>etch-a-sketch</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+        }
+        .sketch-area {
+            border: 2px solid #000;
+            background-color: #fff;
+            width: 400px;
+            height: 400px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .controls button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Etch A Sketch</h1>
+        <div class="sketch-area" id="sketchArea"></div>
+        <div class="controls">
+            <button id="clearButton">Clear</button>
+        </div>
+    </div>
+    <script>
+        const sketchArea = document.getElementById('sketchArea');
+        const clearButton = document.getElementById('clearButton');
+        let drawing = false;
+
+        sketchArea.addEventListener('mousedown', () => {
+            drawing = true;
+        });
+
+        sketchArea.addEventListener('mouseup', () => {
+            drawing = false;
+            sketchArea.appendChild(document.createElement('br'));
+        });
+
+        sketchArea.addEventListener('mousemove', (e) => {
+            if (drawing) {
+                const dot = document.createElement('div');
+                dot.style.position = 'absolute';
+                dot.style.width = '4px';
+                dot.style.height = '4px';
+                dot.style.backgroundColor = '#000';
+                dot.style.left = `${e.offsetX}px`;
+                dot.style.top = `${e.offsetY}px`;
+                sketchArea.appendChild(dot);
+            }
+        });
+
+        clearButton.addEventListener('click', () => {
+            sketchArea.innerHTML = '';
+        });
+    </script>
+</body>
+</html>
